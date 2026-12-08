@@ -20,6 +20,10 @@
       <Button Content="キャンセル" Click="OnCancelClicked" IsCancel="True" HorizontalContentAlignment="Center" />
     </StackPanel>
     <ListBox ItemsSource="{Binding Items}" SelectionMode="Toggle">
+      <ListBox.Resources>
+        <!-- FluentテーマのCheckBoxはMinHeightとテンプレート内部のGridのHeightが両方このリソース(既定32)で決まるため、ここで上書きして上下の余白を消す -->
+        <x:Double x:Key="CheckBoxMinHeight">20</x:Double>
+      </ListBox.Resources>
       <ListBox.Styles>
         <Style Selector="ListBoxItem">
           <Setter Property="Padding" Value="0" />
