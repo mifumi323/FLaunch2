@@ -2,6 +2,7 @@ using Avalonia;
 using FLaunch2.Models;
 using FLaunch2.Services;
 using ReactiveUI;
+using System;
 using System.Threading.Tasks;
 using AvaloniaBitmap = Avalonia.Media.Imaging.Bitmap;
 
@@ -34,6 +35,7 @@ public class ItemViewModel(Item item, IIconExtractor iconExtractor, AppSettings 
 
     private async Task LoadIconAsync()
     {
-        Icon = await iconExtractor.ExtractIconAsync(Item.FilePath);
+        var path = settings.ExpandEnvironmentVariables ? Environment.ExpandEnvironmentVariables(Item.FilePath) : Item.FilePath;
+        Icon = await iconExtractor.ExtractIconAsync(path);
     }
 }
