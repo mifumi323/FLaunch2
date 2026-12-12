@@ -14,7 +14,11 @@ namespace FLaunch2.Models
         public string Arguments { get; set => field = value ?? string.Empty; } = string.Empty;
         public string Comment { get; set => field = value ?? string.Empty; } = string.Empty;
         public bool RunAsAdministrator { get; set; }
-        public string[] Tags { get; set; } = [];
+        public string[] Tags
+        {
+            get;
+            set => field = value.Any(string.IsNullOrWhiteSpace) ? [.. value.Where(static tag => !string.IsNullOrWhiteSpace(tag))] : value;
+        } = [];
         public ItemType ItemType { get; set; } = ItemType.NativeApp;
 
         public bool IncreaseScore(ICollection<Item> items, double scoreIncreaseRate)
