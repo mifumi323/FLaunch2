@@ -1,3 +1,4 @@
+using FLaunch2.Models;
 using System;
 using System.Collections.Concurrent;
 using System.Threading.Tasks;
@@ -6,7 +7,7 @@ using AvaloniaBitmap = Avalonia.Media.Imaging.Bitmap;
 namespace FLaunch2.Services;
 
 /// <summary>
-/// 取得したアイコンをファイルパスごとにメモリへ保持し、同じパスの再取得を省く
+/// 取得したアイコンを項目の種類とファイルパスごとにメモリへ保持し、同じパスの再取得を省く
 /// </summary>
 /// <remarks>
 /// 取得に失敗した結果(null)も保持するため、存在しないパスを何度も読みに行くことはない。
@@ -14,11 +15,13 @@ namespace FLaunch2.Services;
 /// </remarks>
 public class CachingIconExtractor(IIconExtractor inner) : IIconExtractor
 {
-    private readonly ConcurrentDictionary<string, Lazy<Task<AvaloniaBitmap?>>> _cache = new(StringComparer.OrdinalIgnoreCase);
+    private readonly ConcurrentDictionary<(ItemType ItemType, string UpperPath), Lazy<Task<AvaloniaBitmap?>>> _cache = new();
 
-    public Task<AvaloniaBitmap?> ExtractIconAsync(string filePath)
+    public Task<AvaloniaBitmap?> ExtractIconAsync(string filePath, ItemType itemType)
     {
-        return _cache.GetOrAdd(filePath, path => new Lazy<Task<AvaloniaBitmap?>>(() => inner.ExtractIconAsync(path))).Value;
+        // パスの大文字小文字は区別しない
+        var key = (itemType, filePath.ToUpperInvariant());
+        return _cache.GetOrAdd(key, _ => new Lazy<Task<AvaloniaBitmap?>>(() => inner.ExtractIconAsync(filePath, itemType))).Value;
     }
 
     /// <summary>

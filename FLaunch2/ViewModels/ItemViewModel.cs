@@ -35,7 +35,8 @@ public class ItemViewModel(Item item, IIconExtractor iconExtractor, AppSettings 
 
     private async Task LoadIconAsync()
     {
-        var path = settings.ExpandEnvironmentVariables ? Environment.ExpandEnvironmentVariables(Item.FilePath) : Item.FilePath;
-        Icon = await iconExtractor.ExtractIconAsync(path);
+        // ストアアプリのFilePathはAppIDなので展開しない(起動時と同じ)
+        var path = Item.ItemType != ItemType.StoreApp && settings.ExpandEnvironmentVariables ? Environment.ExpandEnvironmentVariables(Item.FilePath) : Item.FilePath;
+        Icon = await iconExtractor.ExtractIconAsync(path, Item.ItemType);
     }
 }
