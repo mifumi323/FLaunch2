@@ -45,7 +45,7 @@ public class MainViewModel : ViewModelBase
 
     public MainViewModel()
     {
-        _iconExtractor = new CachingIconExtractor(new AssociatedIconExtractor());
+        _iconExtractor = new CachingIconExtractor(new ItemTypeIconExtractor());
         PropertyChanged += (s, e) =>
         {
             if (e.PropertyName == nameof(Items))

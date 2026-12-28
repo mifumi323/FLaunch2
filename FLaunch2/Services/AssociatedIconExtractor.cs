@@ -8,7 +8,7 @@ namespace FLaunch2.Services;
 /// <summary>
 /// 関連付けられたアイコンを使用してファイルからアイコンを取得する実装
 /// </summary>
-public class AssociatedIconExtractor : IIconExtractor
+public class AssociatedIconExtractor
 {
     public async Task<AvaloniaBitmap?> ExtractIconAsync(string filePath)
     {
